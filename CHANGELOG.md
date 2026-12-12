@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4 (12/12/2026)
+The extended look now fits every screen, 1920x1080 included. Everything else works as in 1.3.
+- **Taskbar:** the bar measures the free room between the app icons on the taskbar, the Start button and the notification area, and never covers them. On every screen it keeps the extended look and only gets a little smaller (down to three quarters of its height) when room is short; then it merges the disks into a single item.
+- **Full taskbar:** if even that does not fit, for example on a 1920x1080 screen with many open apps, the bar floats just above the taskbar, next to the notification area, keeping the extended look. It goes back into the taskbar by itself after five seconds of room. You can drag it with the left mouse button, and it remembers the spot.
+- **Compact mode:** unchanged, it shows only the logo and always stays inside the taskbar.
+- **Tests:** a new group of tests checks the free room and the chosen size on 3840x2160, 1920x1080 and 1366x768 screens.
+
 ## 1.3 (17/11/2026)
 A flyout for the virtual memory, a cleaner log and new pictures. Everything else works as in 1.2.
 - **Virtual memory flyout:** a new flyout for the committed memory, opened from the VM part of the bar, from the VM row of the overview, from the Committed row of the RAM flyout and from the low committed memory notification. It shows how much is committed, the limit and how much is left before it (red under 10 GB), how much sits in RAM and how much in the paging file, the paging file size, the peak since startup, a graph over the last second, minute and hour, the five programs that commit the most with a Close button, and a line of advice.

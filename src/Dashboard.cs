@@ -125,7 +125,7 @@ public class Dashboard : Form {
         background.MouseUp += delegate(object o, MouseEventArgs ev) { OnMouseUp(ev); };
         background.ContextMenuStrip = ContextMenuStrip;
         Attach();
-        onForeground = delegate { try { Attach(); CheckTooltip(); } catch { } };
+        onForeground = delegate { try { Taskbar.Again(); Attach(); CheckTooltip(); } catch { } };
         hook = SetWinEventHook(3, 3, IntPtr.Zero, onForeground, 0, 0, 0);
         above.Interval = 100;
         above.Tick += delegate { if (IsWindowVisible(Handle)) Level(); CheckTooltip(); if (CaptureTest) WriteCaptureTest(); };
@@ -200,14 +200,13 @@ public class Dashboard : Form {
 
     public void Attach() {
         if (!embedded) return;
-        if (Program.Detached()) { PlaceDetached(); return; }
+        if (Program.Detached()) { roaming = false; PlaceDetached(); return; }
+        if (drag) {
+            if ((Control.MouseButtons & MouseButtons.Left) != 0) return;
+            DragEnd();
+        }
         IntPtr bar = FindWindow("Shell_TrayWnd", null);
         if (bar == IntPtr.Zero) return;
-        free = false;
-        if (bar != attachedBar) {
-            SetWindowLongPtr(Handle, -8, bar); SetWindowLongPtr(background.Handle, -8, bar);
-            attachedBar = bar; last = Rectangle.Empty;
-        }
         RECT rb;
         if (!GetWindowRect(bar, out rb) || rb.B - rb.T <= 0) return;
         bool visibleBar = IsWindowVisible(bar) && rb.T < Screen.FromHandle(bar).Bounds.Bottom - 2;
@@ -223,21 +222,94 @@ public class Dashboard : Form {
         IntPtr start = FindWindowEx(bar, IntPtr.Zero, "Start", null);
         RECT rs = new RECT();
         bool withStart = start != IntPtr.Zero && GetWindowRect(start, out rs) && rs.L - rb.L > reserve + barHeight * 2;
+        IntPtr notification = FindWindowEx(bar, IntPtr.Zero, "TrayNotifyWnd", null);
+        RECT rn = new RECT();
+        bool withTray = notification != IntPtr.Zero && GetWindowRect(notification, out rn) && rn.R > rn.L;
         if (withStart) { right = rs.L - margin; space = right - (rb.L + reserve); }
-        else {
-            IntPtr notification = FindWindowEx(bar, IntPtr.Zero, "TrayNotifyWnd", null);
-            RECT rn; right = notification != IntPtr.Zero && GetWindowRect(notification, out rn) ? rn.L - margin : rb.R - barHeight * 6;
-            space = barHeight * 12;
+        else { right = withTray ? rn.L - margin : rb.R - barHeight * 6; space = barHeight * 12; }
+
+        var buttons = Taskbar.Buttons(bar);
+        if (buttons != null) {
+            var taken = new List<Rectangle>(buttons);
+            if (withTray) taken.Add(Rectangle.FromLTRB(rn.L, rn.T, rn.R, rn.B));
+            var gaps = Taskbar.Gaps(rb.L, rb.R, taken, margin);
+            int toward = withStart ? rs.L : withTray ? rn.L : rb.R, preferred = -1;
+            for (int i = 0; i < gaps.Count; i++)
+                if (preferred < 0 || Math.Abs(gaps[i].Y - toward) < Math.Abs(gaps[preferred].Y - toward)) preferred = i;
+            var choice = Fit(gaps, height, preferred);
+            if (choice == null && !Program.Compact()) { fitting = DateTime.MaxValue; Roam(rb, withTray ? rn.L : rb.R - barHeight * 6); return; }
+            if (choice != null && roaming) {
+                if (fitting == DateTime.MaxValue) fitting = DateTime.UtcNow;
+                if ((DateTime.UtcNow - fitting).TotalSeconds < 5) { Roam(rb, withTray ? rn.L : rb.R - barHeight * 6); return; }
+            }
+            if (choice != null) {
+                shape = choice.Shape;
+                DockIn(bar, new Rectangle(gaps[choice.Gap].Y - choice.Width, rb.T + (barHeight - choice.Height) / 2, choice.Width, choice.Height));
+                return;
+            }
         }
         int width = Reading(height, space);
-        var r = new Rectangle(right - width, rb.T + (barHeight - height) / 2, width, height);
+        DockIn(bar, new Rectangle(right - width, rb.T + (barHeight - height) / 2, width, height));
+    }
+
+    Taskbar.Choice Fit(List<Point> gaps, int full, int preferred) {
+        int n = Program.Current().Letters().Count;
+        var measured = new Dictionary<string, int>();
+        using (var bmp = new Bitmap(1, 1)) using (var g = Graphics.FromImage(bmp)) {
+            Func<string, int, int> width = (f, h) => {
+                string key = f + h; int w;
+                if (!measured.TryGetValue(key, out w)) measured[key] = w = Drawing.Width(g, h, Style, f, n);
+                return w;
+            };
+            var shapes = Program.Compact() ? new[] { "compact" } : new[] { "extended", "collected" };
+            return Taskbar.Fit(gaps, shapes, full, Math.Max(16, full * 3 / 4), preferred, width);
+        }
+    }
+
+    void DockIn(IntPtr bar, Rectangle r) {
+        if (free || roaming) { free = false; roaming = false; attachedBar = IntPtr.Zero; }
+        if (bar != attachedBar) {
+            SetWindowLongPtr(Handle, -8, bar); SetWindowLongPtr(background.Handle, -8, bar);
+            attachedBar = bar; last = Rectangle.Empty;
+        }
+        Show(r);
+        Level();
+    }
+
+    void Roam(RECT rb, int nearTray) {
+        if (!roaming) { roaming = true; Program.Log("the taskbar is full: the bar floats above it"); }
+        Unpin();
+        int height = barHeight * 2 / 3;
+        int width = Reading(height, Screen.FromHandle(Handle).Bounds.Width);
+        int x, y;
+        bool above = rb.T > Screen.FromHandle(Handle).Bounds.Top + 2;
+        Point spot = new Point(nearTray - width, above ? rb.T - height - barHeight / 4 : rb.B + barHeight / 4);
+        if (!int.TryParse(Settings.Read("auto_x", ""), out x) || !int.TryParse(Settings.Read("auto_y", ""), out y)) { x = spot.X; y = spot.Y; }
+        var screen = Screen.FromRectangle(new Rectangle(x, y, width, height)).Bounds;
+        x = Math.Max(screen.Left, Math.Min(x, screen.Right - width)); y = Math.Max(screen.Top, Math.Min(y, screen.Bottom - height));
+        Show(new Rectangle(x, y, width, height));
+    }
+
+    void Unpin() {
+        if (free) return;
+        const uint STOPPED = 0x0001 | 0x0002 | 0x0010;
+        free = true;
+        SetWindowLongPtr(Handle, -8, IntPtr.Zero); SetWindowLongPtr(background.Handle, -8, IntPtr.Zero);
+        attachedBar = IntPtr.Zero; last = Rectangle.Empty;
+        SetWindowPos(Handle, new IntPtr(-1), 0, 0, 0, 0, STOPPED);
+        SetWindowPos(background.Handle, Handle, 0, 0, 0, 0, STOPPED);
+    }
+
+    void Show(Rectangle r) {
         const uint SHOW = 0x0004 | 0x0010 | 0x0040;
         SetWindowPos(Handle, IntPtr.Zero, r.X, r.Y, r.Width, r.Height, SHOW);
         SetWindowPos(background.Handle, IntPtr.Zero, r.X, r.Y, r.Width, r.Height, SHOW);
         HiddenBar = false;
-        Level();
         if (r != last) { last = r; Invalidate(); }
     }
+
+    bool roaming;
+    DateTime fitting = DateTime.MaxValue;
 
     public static volatile bool HiddenBar;
 
@@ -257,14 +329,7 @@ public class Dashboard : Form {
             if ((Control.MouseButtons & MouseButtons.Left) != 0) return;
             DragEnd();
         }
-        const uint STOPPED = 0x0001 | 0x0002 | 0x0010;
-        if (!free) {
-            free = true;
-            SetWindowLongPtr(Handle, -8, IntPtr.Zero); SetWindowLongPtr(background.Handle, -8, IntPtr.Zero);
-            attachedBar = IntPtr.Zero; last = Rectangle.Empty;
-            SetWindowPos(Handle, new IntPtr(-1), 0, 0, 0, 0, STOPPED);
-            SetWindowPos(background.Handle, Handle, 0, 0, 0, 0, STOPPED);
-        }
+        Unpin();
         string reason = Settings.Read("hidden", "no") == "yes" ? "hidden by the settings" : FullScreen(IntPtr.Zero);
         if (reason != null) { Hide(reason); return; }
         IntPtr bar = FindWindow("Shell_TrayWnd", null);
@@ -272,12 +337,7 @@ public class Dashboard : Form {
         if (bar != IntPtr.Zero && GetWindowRect(bar, out rb) && rb.B - rb.T > 0) barHeight = rb.B - rb.T;
         int height = barHeight * 2 / 3;
         int width = Reading(height, Screen.FromHandle(Handle).Bounds.Width);
-        var r = new Rectangle(FreePosition(width, height), new Size(width, height));
-        const uint SHOW = 0x0004 | 0x0010 | 0x0040;
-        SetWindowPos(Handle, IntPtr.Zero, r.X, r.Y, r.Width, r.Height, SHOW);
-        SetWindowPos(background.Handle, IntPtr.Zero, r.X, r.Y, r.Width, r.Height, SHOW);
-        HiddenBar = false;
-        if (r != last) { last = r; Invalidate(); }
+        Show(new Rectangle(FreePosition(width, height), new Size(width, height)));
     }
 
     public bool Above(Point p) { return IsHandleCreated && IsWindowVisible(Handle) && Bounds.Contains(p); }
@@ -301,7 +361,9 @@ public class Dashboard : Form {
 
     void DragEnd() {
         drag = false;
-        if (dragged) RememberPosition(Left, Top);
+        if (!dragged) return;
+        if (roaming) { Settings.Write("auto_x", Left.ToString(CultureInfo.InvariantCulture)); Settings.Write("auto_y", Top.ToString(CultureInfo.InvariantCulture)); }
+        else RememberPosition(Left, Top);
     }
 
     protected override void WndProc(ref Message m) {

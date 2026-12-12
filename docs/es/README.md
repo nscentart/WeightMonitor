@@ -21,8 +21,10 @@ Al iniciarse, el programa comprueba si hay una versión nueva y te avisa; tambi�
   tanto como el procesador, mientras que un disco de datos ocupado se indica sin decir que le cuesta a todo el PC, porque solo ralentiza a quien lo usa.
 - **Revisa el hardware en cada inicio**: CPU, GPU dedicada (o la integrada si no hay tarjeta), módulos de RAM con
   sensor, todos los discos, con SSD/HDD, bus, tamaño y letras. La lista se queda en memoria.
-- **Se adapta al espacio**: cuando falta espacio, los discos se agrupan en un solo elemento y después solo queda el logo.
-  En **modo compacto** solo queda el logo, siempre. En Configuración eliges qué partes mostrar, y la elección se conserva.
+- **Se adapta a cada pantalla**: mide el espacio libre en la barra de tareas, entre los iconos de las aplicaciones, y nunca los tapa. Cuando falta espacio
+  se hace un poco más pequeño y después los discos se agrupan en un solo elemento. Si la vista extendida sigue sin caber (por ejemplo en una pantalla de 1920x1080
+  con muchas aplicaciones abiertas), se coloca justo encima de la barra de tareas, junto al área de notificación, y vuelve a ella por sí solo en cuanto hay sitio.
+  Puedes arrastrarlo adonde quieras y recuerda el lugar. En **modo compacto** solo queda el logo, siempre, dentro de la barra de tareas. En Configuración eliges qué partes mostrar, y la elección se conserva.
 - **Cinco idiomas**: italiano, inglés, francés, español y alemán. Durante la instalación propone el idioma de Windows, y se puede cambiar en Configuración.
 - **Se lee bien también con la barra de tareas de Windows clara**: el estilo Clásico pone una placa oscura debajo de los números.
 - **Separada de la barra**: se convierte en una ventana libre que arrastras con el botón izquierdo adonde quieras. Recuerda su posición, se mantiene por encima

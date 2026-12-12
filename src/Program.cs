@@ -316,7 +316,7 @@ public static partial class Program {
             }
             if (args.Contains("--test-notifications")) { WriteTest(Arg(args, "--result", null), "notifications test", Notification.Test(int.Parse(Arg(args, "--live", "0")))); return; }
             if (args.Contains("--test-security")) { WriteTest(Arg(args, "--result", null), "security test", SecurityTest(Arg(args, "--signature", null))); return; }
-            if (args.Contains("--test-flyouts")) { WriteTest(Arg(args, "--result", null), "flyouts test", Lane.Test().Concat(Flyout.NetworkTest(SampleData())).Concat(Flyout.ChangeTest()).Concat(Flyout.RealChangeTest()).Concat(Flyout.TabsTest()).Concat(SampleScrollTest()).Concat(Drawing.LightBarTest(SampleData())).Concat(Drawing.ChoiceTest(SampleData())).ToList()); return; }
+            if (args.Contains("--test-flyouts")) { WriteTest(Arg(args, "--result", null), "flyouts test", Lane.Test().Concat(Taskbar.Test()).Concat(Flyout.NetworkTest(SampleData())).Concat(Flyout.ChangeTest()).Concat(Flyout.RealChangeTest()).Concat(Flyout.TabsTest()).Concat(SampleScrollTest()).Concat(Drawing.LightBarTest(SampleData())).Concat(Drawing.ChoiceTest(SampleData())).ToList()); return; }
             if (args.Contains("--test-themes")) { WriteTest(Arg(args, "--result", null), "themes test", Theme.Test()); return; }
             if (args.Contains("--test-close")) { WriteTest(Arg(args, "--result", null), "close test", ProgramCloser.Test()); return; }
             if (Arg(args, "--screenshot-confirm", null) != null) {

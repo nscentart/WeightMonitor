@@ -21,8 +21,10 @@ Beim Start prüft das Programm, ob es eine neue Version gibt, und teilt es Ihnen
   genauso ins Gewicht wie der Prozessor. Ein ausgelastetes Datenlaufwerk wird dagegen gemeldet, ohne dass es heißt, der ganze PC sei überlastet, denn es bremst nur die Programme, die es nutzen.
 - **Prüft die Hardware bei jedem Start**: CPU, dedizierte GPU (oder die integrierte, wenn keine Karte vorhanden ist), RAM-Module mit
   Sensor, alle Laufwerke mit SSD/HDD, Bus, Größe und Laufwerksbuchstaben. Die Liste bleibt im Arbeitsspeicher.
-- **Passt sich dem Platz an**: Wird der Platz knapp, fasst es die Laufwerke zu einem einzigen Eintrag zusammen, danach bleibt nur noch das Logo.
-  Im **Kompaktmodus** bleibt immer nur das Logo. In den Einstellungen wählen Sie, welche Teile angezeigt werden, und die Auswahl bleibt erhalten.
+- **Passt sich jedem Bildschirm an**: Es misst den freien Platz in der Taskleiste zwischen den App-Symbolen und verdeckt sie nie. Wird der Platz knapp,
+  wird es etwas kleiner, danach fasst es die Laufwerke zu einem einzigen Eintrag zusammen. Passt die erweiterte Ansicht trotzdem nicht (zum Beispiel auf einem
+  1920x1080-Bildschirm mit vielen geöffneten Apps), schwebt es knapp über der Taskleiste neben dem Infobereich und kehrt von selbst zurück, sobald wieder Platz ist.
+  Sie können es beliebig verschieben, und es merkt sich die Stelle. Im **Kompaktmodus** bleibt immer nur das Logo, in der Taskleiste. In den Einstellungen wählen Sie, welche Teile angezeigt werden, und die Auswahl bleibt erhalten.
 - **Fünf Sprachen**: Italienisch, Englisch, Französisch, Spanisch und Deutsch. Bei der Installation schlägt es die Windows-Sprache vor; ändern lässt sie sich in den Einstellungen.
 - **Auch auf einer hellen Windows-Taskleiste lesbar**: Der Stil „Klassisch“ legt eine dunkle Fläche unter die Zahlen.
 - **Von der Taskleiste gelöst**: Die Leiste wird zu einem freien Fenster, das Sie mit der linken Maustaste an jede beliebige Stelle ziehen. Sie merkt sich die Position, bleibt über

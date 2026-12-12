@@ -21,8 +21,10 @@ At startup the program checks whether there is a new version and tells you; you 
   as much as the processor, while a busy data disk is reported without saying the whole PC is struggling, because it only slows down the programs using it.
 - **Checks the hardware at every startup**: CPU, dedicated GPU (or the integrated one if there is no card), RAM modules with a
   sensor, and all disks with their type (SSD/HDD), bus, size and drive letters. The list stays in memory.
-- **Adapts to the available space**: when space runs short, the disks merge into a single item, then only the logo remains.
-  In **compact mode** only the logo is ever shown. In Settings you choose which parts to show, and your choice is remembered.
+- **Adapts to every screen**: it measures the free room on the taskbar, between the app icons, and never covers them. When space runs short it gets a
+  little smaller, then the disks merge into a single item. If the extended look still does not fit (for example on a 1920x1080 screen with many open apps),
+  it floats just above the taskbar, next to the notification area, and goes back in by itself as soon as there is room. You can drag it anywhere, and it
+  remembers the spot. In **compact mode** only the logo is ever shown, inside the taskbar. In Settings you choose which parts to show, and your choice is remembered.
 - **Five languages**: Italian, English, French, Spanish and German. The installer suggests the Windows language, and you can change it in Settings.
 - **Readable on a light Windows taskbar too**: the Classic style puts a dark panel behind the numbers.
 - **Detached from the taskbar**: it becomes a floating window you can drag anywhere with the left mouse button. It remembers its position, stays above

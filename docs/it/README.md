@@ -21,8 +21,10 @@ Il programma all'avvio controlla se c'è una versione nuova e te lo dice; oppure
   quanto il processore, mentre un disco dati occupato si segnala senza dire che tutto il PC fatica, perché rallenta solo chi lo usa.
 - **Controlla l'hardware a ogni avvio**: CPU, GPU dedicata (o quella integrata se non c'è una scheda), moduli RAM col
   sensore, tutti i dischi con SSD/HDD, bus, taglia e lettere. L'elenco resta in memoria.
-- **Si adatta allo spazio**: se manca posto, i dischi si raccolgono da soli in una voce sola, poi resta solo il logo.
-  Con la **modalità compatta** resta sempre solo il logo. Nelle Impostazioni scegli quali pezzi mostrare, e la scelta resta.
+- **Si adatta a ogni schermo**: misura lo spazio libero sulla barra delle applicazioni, tra le icone delle app, e non le copre mai. Se il posto è poco
+  si rimpicciolisce un po', poi i dischi si raccolgono in una voce sola. Se la vista estesa non ci sta comunque (per esempio su uno schermo 1920x1080 con
+  tante app aperte), si appoggia appena sopra la barra delle applicazioni, vicino all'area di notifica, e ci rientra da solo appena c'è posto. Puoi
+  trascinarlo dove vuoi e si ricorda il punto. Con la **modalità compatta** resta sempre solo il logo, dentro la barra. Nelle Impostazioni scegli quali pezzi mostrare, e la scelta resta.
 - **Cinque lingue**: italiano, inglese, francese, spagnolo e tedesco. All'installazione propone quella di Windows, e si cambia dalle Impostazioni.
 - **Si legge anche con la barra di Windows chiara**: lo stile Classico mette una lastra scura sotto i numeri.
 - **Sganciata dalla barra**: diventa una finestra libera che trascini col tasto sinistro dove vuoi. Ricorda il posto, sta sopra

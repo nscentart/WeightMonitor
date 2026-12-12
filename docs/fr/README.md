@@ -21,8 +21,10 @@ Au démarrage, le programme vérifie s'il existe une nouvelle version et vous le
   autant que le processeur, alors qu'un disque de données occupé est signalé sans qu'il soit dit que tout le PC peine, car il ne ralentit que les programmes qui l'utilisent.
 - **Vérifie le matériel à chaque démarrage** : CPU, GPU dédié (ou intégré en l'absence de carte), modules de RAM équipés d'un
   capteur, tous les disques avec leur type (SSD/HDD), leur bus, leur capacité et leurs lettres. La liste reste en mémoire.
-- **S'adapte à la place disponible** : quand la place manque, les disques se regroupent en une seule entrée, puis seul le logo reste.
-  En **mode compact**, seul le logo reste, en permanence. Dans Paramètres, vous choisissez les éléments à afficher, et ce choix est conservé.
+- **S'adapte à chaque écran** : il mesure la place libre dans la barre des tâches, entre les icônes des applications, et ne les recouvre jamais. Quand la
+  place manque, il rétrécit un peu, puis les disques se regroupent en une seule entrée. Si l'affichage étendu ne tient toujours pas (par exemple sur un écran
+  1920x1080 avec beaucoup d'applications ouvertes), il se place juste au-dessus de la barre des tâches, près de la zone de notification, et y revient tout seul
+  dès qu'il y a de la place. Vous pouvez le déplacer où vous voulez, et il retient l'emplacement. En **mode compact**, seul le logo reste, en permanence, dans la barre des tâches. Dans Paramètres, vous choisissez les éléments à afficher, et ce choix est conservé.
 - **Cinq langues** : italien, anglais, français, espagnol et allemand. À l'installation, il propose la langue de Windows, et vous pouvez la changer dans Paramètres.
 - **Lisible aussi avec une barre des tâches Windows claire** : le style Classique place un fond sombre sous les chiffres.
 - **Détachée de la barre** : elle devient une fenêtre libre, que vous faites glisser où vous voulez avec le bouton gauche. Elle garde sa position, reste au-dessus
